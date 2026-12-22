@@ -40,7 +40,7 @@ Video discovery and playback are core user journeys. The selected test data is a
 
 ## Run locally
 
-Clone the repository (while the implementation is under review, check out the feature branch containing the test).
+Clone the repository. The final submission targets the main branch.
 
 ```bash
 git clone https://github.com/darynabakanova-sketch/deovr-e2e-tests.git
@@ -49,7 +49,7 @@ npm ci
 npx playwright install chromium
 ```
 
-Run the assessment test in a visible browser:
+Run the assessment test in a visible browser (the default configuration uses headed desktop Chromium, one worker and no retries):
 
 ```bash
 npx playwright test tests/video-playback.spec.ts --project=chromium --headed --trace on
@@ -80,8 +80,24 @@ npx playwright test tests/video-playback.spec.ts --project=chromium --headed --r
 - Explicit assertions check video identity, player state and elapsed playback time. Polling observes progress without a fixed startup delay.
 - The pause observation window is intentional: it checks that time remains unchanged for a defined period.
 - The elapsed time is a UI-level playback indicator; this is not a frame-rendering, audio-quality or video-performance test.
-- The scaffold includes Playwright's example tests and additional browser projects; the assessment command targets only the DeoVR test and Chromium.
-- The initial full local execution was reported as **1 passed (1.6m)** on 22 December 2026. A single pass does not establish stability. Cross-browser and headless execution of this scenario have not been validated.
+- The configuration now targets only the validated browser scope, headed desktop Chromium, with no automatic retries and failure screenshots/traces. The scaffold's demonstration tests were removed. The assessment test code was not changed during this cleanup.
+- Cross-browser and headless execution of this scenario have not been validated.
 - An earlier remote browser inspection encountered a WebGL-related player initialisation error (`createVertexArray`); the player worked in the candidate's local browser. A production content change, connection issue or unsuitable graphics environment may affect execution.
+
+## Execution results
+
+Local Windows 11 execution, 22 December 2026, Playwright Chromium (headed).
+
+- Initial complete run: **1 passed** (runner reported 1.6 minutes).
+- Stability check: **3 passed, 0 failed, 0 flaky, 0 skipped**, one worker, no retries.
+
+| Repetition | Result | Test duration |
+|---|---|---:|
+| 1 | Pass | 28.2 s |
+| 2 | Pass | 14.9 s |
+| 3 | Pass | 16.6 s |
+| Mean | — | 19.9 s |
+
+The HTML report showed a total runner time of 1.5 minutes for the three repetitions, including execution overhead. All seven named test steps passed on every repetition. These are the observed results from the local Playwright report, not a production performance benchmark or a guarantee of future stability. The results refer to the unchanged test implementation at commit `62cf7ff`; the final runner cleanup followed the stability check.
 
 See [AI workflow](AI_WORKFLOW.md) for the development and review process.
