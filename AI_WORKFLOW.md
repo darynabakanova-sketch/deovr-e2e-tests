@@ -26,6 +26,8 @@ I selected the specific video myself because it was highlighted in DeoVR's docum
 4. **Local investigation:** I ran Playwright Codegen and captured the actual `first-play-btn` and `play-pause-btn` test IDs. I used Chrome DevTools to check for HTML video elements; the query returned an empty array. I then inspected the available test IDs and confirmed that the custom player exposes elapsed playback time and a Pause tooltip.
 5. **Revised strategy:** I provided these observations to ChatGPT. It updated the test to use the player controls and a time-display locator rather than assume a DOM HTML5 video element. It added polling for playback progression and a defined pause observation window.
 6. **Execution:** I ran the full test locally and reported **1 passed (1.6m)**.
+7. **Stability check:** I repeated the same test three times sequentially with one worker and retries disabled. The local HTML report confirmed 3 passed, 0 failed, 0 flaky and 0 skipped (28.2 s, 14.9 s and 16.6 s). I supplied the report screenshots for review.
+8. **Final review:** ChatGPT reviewed the existing code and left the successful test implementation intact. The setup was simplified to the validated headed Chromium scope, and the demonstration tests were removed.
 
 ## What AI did well
 
@@ -41,4 +43,4 @@ I selected the specific video myself because it was highlighted in DeoVR's docum
 - I supplied DOM evidence that contradicted the initial HTML5-video approach. This prompted the change to UI-level playback assertions.
 - I executed the test locally to validate the generated implementation rather than assume AI-generated code works.
 
-The code changes so far were made with ChatGPT assistance; the manual product checks, Codegen and DevTools investigation, test-data choice and local execution were mine. One successful execution is not proof of stability, and the assertion does not guarantee frame or audio quality.
+The code changes so far were made with ChatGPT assistance; the manual product checks, Codegen and DevTools investigation, test-data choice and local execution were mine. The three successful repeats provide limited evidence of repeatability in the tested environment; they do not prove universal stability, cross-browser compatibility or frame/audio quality.
