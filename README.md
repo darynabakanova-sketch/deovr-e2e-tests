@@ -90,6 +90,7 @@ Local Windows 11 execution, 22 December 2026, Playwright Chromium (headed).
 
 - Initial complete run: **1 passed** (runner reported 1.6 minutes).
 - Stability check: **3 passed, 0 failed, 0 flaky, 0 skipped**, one worker, no retries.
+- Final smoke run after configuration cleanup: **1 passed (23.3 s runner time)** using `npx playwright test` with the final configuration.
 
 | Repetition | Result | Test duration |
 |---|---|---:|
@@ -98,6 +99,6 @@ Local Windows 11 execution, 22 December 2026, Playwright Chromium (headed).
 | 3 | Pass | 16.6 s |
 | Mean | — | 19.9 s |
 
-The HTML report showed a total runner time of 1.5 minutes for the three repetitions, including execution overhead. All seven named test steps passed on every repetition. These are the observed results from the local Playwright report, not a production performance benchmark or a guarantee of future stability. The results refer to the unchanged test implementation at commit `62cf7ff`; the final runner cleanup followed the stability check.
+The HTML report showed a total runner time of 1.5 minutes for the three repetitions, including execution overhead. All seven named test steps passed on every repetition. These are the observed results from the local Playwright report, not a production performance benchmark or a guarantee of future stability. The results refer to the unchanged test implementation at commit `62cf7ff`; the final runner cleanup followed the stability check and was verified with the successful smoke run.
 
 See [AI workflow](AI_WORKFLOW.md) for the development and review process.
