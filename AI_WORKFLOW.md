@@ -28,6 +28,7 @@ I selected the specific video myself because it was highlighted in DeoVR's docum
 6. **Execution:** I ran the full test locally and reported **1 passed (1.6m)**.
 7. **Stability check:** I repeated the same test three times sequentially with one worker and retries disabled. The local HTML report confirmed 3 passed, 0 failed, 0 flaky and 0 skipped (28.2 s, 14.9 s and 16.6 s). I supplied the report screenshots for review.
 8. **Final review:** ChatGPT reviewed the existing code and left the successful test implementation intact. The setup was simplified to the validated headed Chromium scope, and the demonstration tests were removed.
+9. **Final smoke run:** I pulled the reviewed configuration and ran `npx playwright test` without additional flags. The terminal reported **1 passed (23.3s)**.
 
 ## What AI did well
 
