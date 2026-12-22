@@ -1,0 +1,23 @@
+{
+  "name": "deovr-e2e-tests",
+  "version": "1.0.0",
+  "description": "E2E test automation project for the DeoVR web platform using Playwright and TypeScript.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/darynabakanova-sketch/deovr-e2e-tests.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/darynabakanova-sketch/deovr-e2e-tests/issues"
+  },
+  "homepage": "https://github.com/darynabakanova-sketch/deovr-e2e-tests#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
